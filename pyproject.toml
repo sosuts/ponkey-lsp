@@ -1,0 +1,19 @@
+[project]
+name = "ponkey-lsp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sosuts", email = "sosuke.utsunomiya@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pygls>=1.0.0",
+]
+
+[project.scripts]
+ponkey-lsp = "ponkey_lsp:main"
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
