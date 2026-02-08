@@ -9,7 +9,32 @@
       "runtimeExecutable": "${execPath}",
       "args": ["--extensionDevelopmentPath=${workspaceFolder}"],
       "outFiles": ["${workspaceFolder}/client/out/**/*.js"],
-      "preLaunchTask": "compile"
+      "preLaunchTask": "compile",
+      "env": {
+        "PONKEY_LSP_DEBUGPY": "1",
+        "PONKEY_LSP_DEBUGPY_WAIT": "1",
+        "PONKEY_LSP_DEBUGPY_HOST": "127.0.0.1",
+        "PONKEY_LSP_DEBUGPY_PORT": "5678"
+      }
+    },
+    {
+      "name": "Attach Ponkey LSP (debugpy)",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {
+        "host": "127.0.0.1",
+        "port": 5678
+      },
+      "justMyCode": true
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug Client + Server",
+      "configurations": [
+        "Run Ponkey VSCode Extension",
+        "Attach Ponkey LSP (debugpy)"
+      ]
     }
   ]
 }

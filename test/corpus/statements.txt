@@ -1,0 +1,17 @@
+==================
+Return statements
+==================
+
+const
+#include "a.c"
+
+type
+#include "dsads -.asda２１３１１a.c"
+---
+
+(source_file
+  (headers
+    (const)
+      (filename)
+    (type)
+      (filename)))

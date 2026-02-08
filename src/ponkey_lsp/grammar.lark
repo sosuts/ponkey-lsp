@@ -1,0 +1,10 @@
+start: assignment
+        | print_stmt
+
+assignment: NAME "=" NUMBER
+print_stmt: "print" "(" NAME ")"
+
+%import common.CNAME -> NAME
+%import common.INT -> NUMBER
+%import common.WS_INLINE
+%ignore WS_INLINE

@@ -4,18 +4,13 @@ pygls v2を使用した簡易診断サーバー
 """
 
 import logging
-import re
+import os
 
 from lsprotocol import types
 from pygls.lsp.server import LanguageServer
 from pygls.workspace import TextDocument
 
 from .simple_parser import SimpleParser
-
-# 正規表現パターン:代入(数字のみ)、代入(任意)、print文
-ASSIGN_NUMBER = re.compile(r"^\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*([0-9]+)\s*$")
-ASSIGN_ANY = re.compile(r"^\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.+)\s*$")
-PRINT_RE = re.compile(r"^\s*print\s*\([a-zA-Z0-9_]+\)\s*$")
 
 
 class PublishDiagnosticServer(LanguageServer):
@@ -26,53 +21,30 @@ class PublishDiagnosticServer(LanguageServer):
         # ドキュメントURIごとに(version,diagnostics)を保持する辞書
         self.diagnostics: dict = {}
         # 既存の簡易パーサーを利用できるように保持
-        self.parser = SimpleParser()
+        with open("src/ponkey_lsp/grammar.lark", "r", encoding="utf-8") as grammar_file:
+            grammar = grammar_file.read()
+        self.parser = SimpleParser(grammar)
 
     def parse(self, document: TextDocument) -> None:
         """ドキュメントを解析して診断を生成する"""
         diagnostics: list[types.Diagnostic] = []
 
-        for idx, line in enumerate(document.lines):
-            text = line
-            stripped = text.strip()
-
-            # 空行やコメントは無視
-            if not stripped or stripped.startswith("#"):
-                continue
-
-            # 右辺が数字の代入は許可
-            if ASSIGN_NUMBER.match(text):
-                continue
-
-            # 代入だが右辺が数字でない場合はエラーを追加
-            m_any = ASSIGN_ANY.match(text)
-            if m_any is not None:
-                rhs = m_any.group(2).strip()
-                if not re.fullmatch(r"[0-9]+", rhs):
-                    diagnostics.append(
-                        types.Diagnostic(
-                            message="右辺は数字でなければなりません",
-                            severity=types.DiagnosticSeverity.Error,
-                            range=types.Range(
-                                start=types.Position(line=idx, character=0),
-                                end=types.Position(line=idx, character=len(text) - 1),
-                            ),
-                        )
-                    )
-                continue
-
-            # print(...)は許可
-            if PRINT_RE.match(text):
-                continue
-
-            # 上記に該当しない行は構文エラーとして報告
+        results = self.parser.validate(document.source)
+        for result in results:
+            severity = (
+                types.DiagnosticSeverity.Error
+                if result.severity == "Error"
+                else types.DiagnosticSeverity.Warning
+            )
             diagnostics.append(
                 types.Diagnostic(
-                    message="構文エラー:代入(x=10)またはprint(x)を期待",
-                    severity=types.DiagnosticSeverity.Error,
+                    message=result.message,
+                    severity=severity,
                     range=types.Range(
-                        start=types.Position(line=idx, character=0),
-                        end=types.Position(line=idx, character=len(text) - 1),
+                        start=types.Position(
+                            line=result.line, character=result.start_col
+                        ),
+                        end=types.Position(line=result.line, character=result.end_col),
                     ),
                 )
             )
@@ -116,6 +88,16 @@ def did_change(ls: PublishDiagnosticServer, params: types.DidChangeTextDocumentP
 def main() -> None:
     """サーバーを標準入出力モードで起動する"""
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if os.getenv("PONKEY_LSP_DEBUGPY") in {"1", "true", "True"}:
+        import debugpy
+
+        host = os.getenv("PONKEY_LSP_DEBUGPY_HOST", "127.0.0.1")
+        port = int(os.getenv("PONKEY_LSP_DEBUGPY_PORT", "5678"))
+        logging.info("debugpy listen: %s:%s", host, port)
+        debugpy.listen((host, port))
+        if os.getenv("PONKEY_LSP_DEBUGPY_WAIT") in {"1", "true", "True"}:
+            logging.info("debugpy wait_for_client...")
+            debugpy.wait_for_client()
     server.start_io()
 
 
