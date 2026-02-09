@@ -1,0 +1,138 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: 'Courier New', monospace; background: #ffffff; color: #000000; padding: 20px; }
+  pre { background: #f5f5f5; padding: 100px 30px 30px 30px; border-radius: 5px; overflow-x: auto; margin-top: 30px; margin-bottom: 30px; }
+  .line-no { color: #999999; margin-right: 15px; user-select: none; }
+  .comment { color: #008000; font-weight: bold; }
+  .string_literal { color: #d73a49; }
+  .string_content { color: #d73a49; }
+  .number_literal { color: #005cc5; font-weight: bold; }
+  .identifier { color: #6f42c1; }
+  .keyword { color: #0000ff; font-weight: bold; }
+  .preproc_directive { color: #666666; }
+  .preproc_arg { color: #666666; }
+  .ERROR { background: #ffcccc; color: #cc0000; font-weight: bold; }
+  .type_identifier { color: #0066cc; }
+  .statement_identifier { color: #6f42c1; }
+  .binary_expression { }
+  .call_expression { }
+  
+  /* ホバーのスタイル */
+  .token {
+    position: relative;
+    cursor: help;
+    border-bottom: 1px dotted #ccc;
+    transition: background-color 0.1s;
+  }
+  
+  .token:hover {
+    background-color: #fff3cd;
+    border-bottom: 1px solid #ff9800;
+  }
+  
+  /* ツールチップ */
+  .tooltip {
+    visibility: hidden;
+    position: absolute;
+    z-index: 1000;
+    background-color: #333;
+    color: #fff;
+    text-align: left;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: normal;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    font-weight: normal;
+    border: 1px solid #555;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    max-width: 300px;
+    line-height: 1.4;
+  }
+  
+  .token:hover .tooltip {
+    visibility: visible;
+    animation: fadeIn 0.2s;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(5px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+  
+  /* ツールチップの矢印 */
+  .tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+  }
+</style>
+</head>
+<body>
+<h2>test_syntax.jqe</h2>
+<pre><span class="line-no">  1</span><span class="token comment" data-node-type="comment" data-range="[0,0]-[2,9]"><span class="tooltip">comment [0,0]-[2,9]</span>@ This is a JQE comment @</span>
+<span class="line-no">  2</span>@ C-like comments are not
+<span class="line-no">  3</span>allowed @
+<span class="line-no">  4</span>
+<span class="line-no">  5</span><span class="token type_identifier" data-node-type="type_identifier" data-range="[4,0]-[4,3]"><span class="tooltip">type_identifier [4,0]-[4,3]</span>JQE</span> <span class="token identifier" data-node-type="identifier" data-range="[4,4]-[4,15]"><span class="tooltip">identifier [4,4]-[4,15]</span>test_syntax</span>
+<span class="line-no">  6</span>
+<span class="line-no">  7</span><span class="token identifier" data-node-type="identifier" data-range="[6,0]-[6,6]"><span class="tooltip">identifier [6,0]-[6,6]</span>consts</span>
+<span class="line-no">  8</span><span class="token preproc_directive" data-node-type="preproc_directive" data-range="[7,0]-[7,7]"><span class="tooltip">preproc_directive [7,0]-[7,7]</span>#import</span> <span class="token preproc_arg" data-node-type="preproc_arg" data-range="[7,8]-[7,18]"><span class="tooltip">preproc_arg [7,8]-[7,18]</span>"header.j"</span>
+<span class="line-no">  9</span>
+<span class="line-no"> 10</span><span class="token identifier" data-node-type="identifier" data-range="[9,0]-[9,5]"><span class="tooltip">identifier [9,0]-[9,5]</span>rules</span>
+<span class="line-no"> 11</span><span class="token preproc_directive" data-node-type="preproc_directive" data-range="[10,0]-[10,7]"><span class="tooltip">preproc_directive [10,0]-[10,7]</span>#import</span> <span class="token preproc_arg" data-node-type="preproc_arg" data-range="[10,8]-[10,19]"><span class="tooltip">preproc_arg [10,8]-[10,19]</span>"myrules.j"</span>
+<span class="line-no"> 12</span>
+<span class="line-no"> 13</span>
+<span class="line-no"> 14</span><span class="token compound_statement" data-node-type="compound_statement" data-range="[13,0]-[24,1]"><span class="tooltip">compound_statement [13,0]-[24,1]<br/>➤ Children: labeled_statement, statement_identifier, expression_statement, comma_expression, +5 more</span>{</span>
+<span class="line-no"> 15</span>    <span class="token statement_identifier" data-node-type="statement_identifier" data-range="[14,4]-[14,5]"><span class="tooltip">statement_identifier [14,4]-[14,5]</span>a</span>:
+<span class="line-no"> 16</span>        <span class="token identifier" data-node-type="identifier" data-range="[15,8]-[15,9]"><span class="tooltip">identifier [15,8]-[15,9]</span>b</span> = <span class="token number_literal" data-node-type="number_literal" data-range="[15,12]-[15,13]"><span class="tooltip">number_literal [15,12]-[15,13]</span>1</span>+<span class="token number_literal" data-node-type="number_literal" data-range="[15,14]-[15,15]"><span class="tooltip">number_literal [15,14]-[15,15]</span>1</span>,
+<span class="line-no"> 17</span>        <span class="token identifier" data-node-type="identifier" data-range="[16,8]-[16,9]"><span class="tooltip">identifier [16,8]-[16,9]</span>c</span> = <span class="token identifier" data-node-type="identifier" data-range="[16,12]-[16,17]"><span class="tooltip">identifier [16,12]-[16,17]</span>sleep</span><span class="token argument_list" data-node-type="argument_list" data-range="[16,17]-[16,23]"><span class="tooltip">argument_list [16,17]-[16,23]<br/>➤ Children: number_literal</span>(10.0)</span>,
+<span class="line-no"> 18</span>        <span class="token identifier" data-node-type="identifier" data-range="[17,8]-[17,9]"><span class="tooltip">identifier [17,8]-[17,9]</span>c</span> = <span class="token identifier" data-node-type="identifier" data-range="[17,12]-[17,17]"><span class="tooltip">identifier [17,12]-[17,17]</span>sleep</span><span class="token argument_list" data-node-type="argument_list" data-range="[17,17]-[17,23]"><span class="tooltip">argument_list [17,17]-[17,23]<br/>➤ Children: number_literal</span>(0x0a)</span>,
+<span class="line-no"> 19</span>        <span class="token identifier" data-node-type="identifier" data-range="[18,8]-[18,9]"><span class="tooltip">identifier [18,8]-[18,9]</span>d</span> = <span class="token identifier" data-node-type="identifier" data-range="[18,12]-[18,17]"><span class="tooltip">identifier [18,12]-[18,17]</span>print</span><span class="token argument_list" data-node-type="argument_list" data-range="[18,17]-[18,30]"><span class="tooltip">argument_list [18,17]-[18,30]<br/>➤ Children: number_literal, number_literal, number_literal, number_literal, +2 more</span>(1,2,3,4,"a")</span>,
+<span class="line-no"> 20</span>        <span class="token identifier" data-node-type="identifier" data-range="[19,8]-[19,10]"><span class="tooltip">identifier [19,8]-[19,10]</span>if</span> <span class="token argument_list" data-node-type="argument_list" data-range="[19,11]-[19,19]"><span class="tooltip">argument_list [19,11]-[19,19]<br/>➤ Children: binary_expression, identifier, number_literal</span>(a &gt;= 1)</span> <span class="token compound_statement" data-node-type="compound_statement" data-range="[19,20]-[21,9]"><span class="tooltip">compound_statement [19,20]-[21,9]<br/>➤ Children: expression_statement, identifier</span>{</span>
+<span class="line-no"> 21</span>            <span class="token identifier" data-node-type="identifier" data-range="[20,12]-[20,13]"><span class="tooltip">identifier [20,12]-[20,13]</span>x</span>;
+<span class="line-no"> 22</span>        }
+<span class="line-no"> 23</span>    <span class="token statement_identifier" data-node-type="statement_identifier" data-range="[22,4]-[22,5]"><span class="tooltip">statement_identifier [22,4]-[22,5]</span>b</span>:
+<span class="line-no"> 24</span>        <span class="token identifier" data-node-type="identifier" data-range="[23,8]-[23,12]"><span class="tooltip">identifier [23,8]-[23,12]</span>wait</span><span class="token argument_list" data-node-type="argument_list" data-range="[23,12]-[23,14]"><span class="tooltip">argument_list [23,12]-[23,14]</span>()</span>;
+<span class="line-no"> 25</span>}
+<span class="line-no"> 26</span>
+</pre>
+
+<script>
+// ホバーされたノードをハイライト（同じタイプのため）
+document.querySelectorAll('.token').forEach(token => {
+  token.addEventListener('mouseenter', function() {
+    const nodeType = this.dataset.nodeType;
+    const range = this.dataset.range;
+    
+    // 同じタイプのすべてのトークンをハイライト
+    document.querySelectorAll('.token').forEach(t => {
+      if (t.dataset.nodeType === nodeType) {
+        t.style.backgroundColor = '#ffe8b3';
+      }
+    });
+    
+    // 現在のトークンはより濃い色
+    this.style.backgroundColor = '#ffcc66';
+  });
+  
+  token.addEventListener('mouseleave', function() {
+    // すべてのハイライトを除去
+    document.querySelectorAll('.token').forEach(t => {
+      t.style.backgroundColor = '';
+    });
+  });
+});
+</script>
+</body>
+</html>
