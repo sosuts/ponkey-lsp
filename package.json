@@ -12,7 +12,8 @@
   ],
   "main": "./client/out/client/src/extension.js",
   "activationEvents": [
-    "onLanguage:ponkey"
+    "onLanguage:ponkey",
+    "onLanguage:jqe"
   ],
   "contributes": {
     "languages": [
@@ -25,6 +26,21 @@
         "extensions": [
           ".pon"
         ]
+      },
+      {
+        "id": "jqe",
+        "aliases": [
+          "JQE",
+          "jqe"
+        ],
+        "extensions": [
+          ".jqe"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/jqe-light.svg",
+          "dark": "./icons/jqe-dark.svg"
+        }
       }
     ],
     "grammars": [
@@ -32,6 +48,11 @@
         "language": "ponkey",
         "scopeName": "source.ponkey",
         "path": "./syntaxes/ponkey.tmLanguage.json"
+      },
+      {
+        "language": "jqe",
+        "scopeName": "source.jqe",
+        "path": "./syntaxes/jqe.tmLanguage.json"
       }
     ]
   },

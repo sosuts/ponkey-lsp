@@ -26,7 +26,10 @@ function activate(context) {
     // Options to control the language client
     const clientOptions = {
         // Register the server for plain text documents
-        documentSelector: [{ scheme: 'file', language: 'ponkey' }],
+        documentSelector: [
+            { scheme: 'file', language: 'ponkey' },
+            { scheme: 'file', language: 'jqe' }
+        ],
         synchronize: {
             // Notify the server about file changes to '.clientrc files contained in the workspace
             fileEvents: vscode_1.workspace.createFileSystemWatcher('**/.clientrc')

@@ -1,0 +1,25 @@
+@ This is a JQE comment @
+@ C-like comments are not
+allowed @
+
+JQE test_syntax
+
+consts
+#import "header.j"
+
+rules
+#import "myrules.j"
+
+
+{
+    a:
+        b = 1+1,
+        c = sleep(10.0),
+        c = sleep(0x0a),
+        d = print(1,2,3,4,"a"),
+        if (a >= 1) {
+            x;
+        }
+    b:
+        wait();
+}

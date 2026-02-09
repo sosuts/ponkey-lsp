@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "iconDefinitions": {
+    "jqe": {
+      "description": "JQE file icon",
+      "fontCharacter": "\\e001",
+      "fontColor": "#1e90ff"
+    }
+  },
+  "fileExtensions": {
+    "jqe": "jqe"
+  },
+  "fileNames": {},
+  "folderExpanded": "folder",
+  "folderCollapsed": "folder",
+  "folder": "folder",
+  "rootFolder": "folder",
+  "rootFolderExpanded": "folder",
+  "rootFolderCollapsed": "folder"
+}
